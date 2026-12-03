@@ -1,0 +1,129 @@
+{
+  "setting": {
+    "lr": 0.001,
+    "gamma": 0.8,
+    "steps": 1000,
+    "downside_penalty": 0.5
+  },
+  "features": [
+    "ret_1d_z",
+    "ret_5d_z",
+    "ret_20d_z",
+    "vol_20d_z",
+    "ma_ratio_z",
+    "rsi_14_z"
+  ],
+  "base_fee": 0.001,
+  "seed_panels": {
+    "primary": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "repeat": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "tune_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "methods": [
+    "DQN",
+    "Double DQN",
+    "Fee-aware Double DQN"
+  ],
+  "grid": [
+    [
+      0.001,
+      0.5,
+      0.5
+    ],
+    [
+      0.001,
+      0.5,
+      1.5
+    ],
+    [
+      0.001,
+      0.8,
+      0.5
+    ],
+    [
+      0.001,
+      0.8,
+      1.5
+    ],
+    [
+      0.0003,
+      0.95,
+      1.0
+    ]
+  ],
+  "checkpoints": [
+    1000,
+    2500
+  ],
+  "cash_rate": 0,
+  "hidden": 32,
+  "batch": 128,
+  "target_every": 100,
+  "tau": 0.01,
+  "fees": [
+    0.0,
+    0.001,
+    0.005
+  ],
+  "primary_model": "Fee-aware Double DQN",
+  "primary_learned_comparator": "Double DQN",
+  "periods": {
+    "2020-24": [
+      "2020-01-01",
+      "2024-12-31"
+    ],
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ]
+  },
+  "tickers": [
+    "SPY",
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "TSLA"
+  ],
+  "train_days": [
+    "2005-04-28",
+    "2017-12-29"
+  ],
+  "validation_days": [
+    "2018-01-02",
+    "2019-12-31"
+  ],
+  "development_data_sha256": "c05982dff8149fb055cf86030d1cb1b877903ef39c0b21c88b564ad23f16c0fb",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "torch": "2.11.0+cpu",
+  "python": "3.13.7",
+  "rule": "Maximize the equal-weight average of the three methods' median validation Sharpe over seeds 100\u2013104. Break ties by lower median trades, fewer steps, lower learning rate, lower gamma, and lower downside penalty."
+}
